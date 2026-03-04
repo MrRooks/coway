@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coway Malaysia — Zaimi Roslan | Agen Sah Coway</title>
+    <meta name="description" content="Penapis Air & Udara Coway Malaysia. Promosi terkini 2026. Hubungi Zaimi Roslan, Agen Sah Coway untuk harga terbaik. Pemasangan PERCUMA!">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50:'#eef9ff', 100:'#d8f1ff', 200:'#b9e8ff', 300:'#89dbff', 400:'#51c5ff', 500:'#28a5ff', 600:'#0d85fc', 700:'#0a6de8', 800:'#1058bb', 900:'#144b93', 950:'#0f2f5a' },
+                        accent: { 50:'#fff7ed', 100:'#ffedd4', 200:'#ffd7a8', 300:'#ffb970', 400:'#ff9137', 500:'#ff7210', 600:'#f05806', 700:'#c74007', 800:'#9e340e', 900:'#7f2d0f', 950:'#451405' },
+                        navy: { 50:'#f0f4fd', 100:'#e0e8f9', 200:'#c8d5f4', 300:'#a2b8ec', 400:'#7693e0', 500:'#5672d5', 600:'#4057c8', 700:'#3646b6', 800:'#303b95', 900:'#2c3576', 950:'#0f1330' },
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes waPulse { 0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)} 70%{box-shadow:0 0 0 18px rgba(37,211,102,0)} 100%{box-shadow:0 0 0 0 rgba(37,211,102,0)} }
+        .wa-pulse { animation: waPulse 2s infinite; }
+        .card-lift { transition: transform .3s ease, box-shadow .3s ease; }
+        .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(15,19,48,.08); }
+
+        @keyframes shimmer { 0%{background-position:-200% center} 100%{background-position:200% center} }
+        .badge-shimmer { background: linear-gradient(90deg, #ff7210, #ff9137, #ff7210); background-size:200% auto; animation: shimmer 3s linear infinite; }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+        .fade-up { animation: fadeUp .6s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 text-navy-950 font-sans antialiased overflow-x-hidden" x-data="cowayApp()">
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+         :class="scrolled ? 'bg-white/95 backdrop-blur-lg shadow-sm' : 'bg-transparent'"
+         @scroll.window="scrolled = (window.scrollY > 60)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-white text-lg transition-all"
+                         :class="scrolled ? 'bg-gradient-to-br from-primary-600 to-primary-800' : 'bg-white/20 backdrop-blur'">C</div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-extrabold text-base tracking-tight" :class="scrolled ? 'text-navy-950' : 'text-white'">COWAY</span>
+                        <span class="text-[10px] font-medium" :class="scrolled ? 'text-slate-400' : 'text-white/60'">Zaimi Roslan</span>
+                    </div>
+                </a>
+                <div class="hidden lg:flex items-center gap-1">
+                    <template x-for="item in navItems" :key="item.href">
+                        <a :href="item.href"
+                           class="px-4 py-2 rounded-lg text-[13px] font-semibold transition-colors"
+                           :class="scrolled ? 'text-slate-600 hover:text-primary-600 hover:bg-primary-50' : 'text-white/80 hover:text-white hover:bg-white/10'"
+                           x-text="item.label"></a>
+                    </template>
+                    <a href="https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20nak%20tanya%20berkenaan%20Coway.." target="_blank"
+                       class="ml-4 bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-xl text-[13px] font-bold flex items-center gap-2 transition-all hover:scale-105 shadow-lg shadow-green-500/20">
+                        <i class="fab fa-whatsapp text-base"></i> Hubungi Kami
+                    </a>
+                </div>
+                <button @click="mobileMenu = !mobileMenu" class="lg:hidden p-2 rounded-xl transition-colors"
+                        :class="scrolled ? 'text-navy-950 hover:bg-slate-100' : 'text-white hover:bg-white/10'">
+                    <i class="fas text-xl" :class="mobileMenu ? 'fa-times' : 'fa-bars'"></i>
+                </button>
+            </div>
+        </div>
+        <div x-show="mobileMenu" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0 -translate-y-2"
+             class="lg:hidden bg-white shadow-xl border-t border-slate-100" @click.outside="mobileMenu = false">
+            <div class="px-4 py-3 space-y-1">
+                <template x-for="item in navItems" :key="item.href">
+                    <a :href="item.href" @click="mobileMenu = false"
+                       class="block px-4 py-3 text-slate-700 hover:bg-primary-50 hover:text-primary-700 rounded-xl font-semibold text-sm transition-colors" x-text="item.label"></a>
+                </template>
+                <a href="https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20nak%20tanya%20berkenaan%20Coway.." target="_blank"
+                   class="block bg-green-500 text-white text-center px-4 py-3 rounded-xl font-bold text-sm mt-2">
+                    <i class="fab fa-whatsapp mr-2"></i> WhatsApp Zaimi
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO — Instive Style (Gradient + Split Layout) ============ -->
+    <section id="hero" class="relative min-h-screen overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-primary-900">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary-600/20 rounded-full blur-[120px] -translate-y-1/3 translate-x-1/4"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent-500/10 rounded-full blur-[100px] translate-y-1/4 -translate-x-1/4"></div>
+        <div class="absolute top-1/2 left-1/2 w-[300px] h-[300px] bg-primary-400/5 rounded-full blur-[80px]"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-24 lg:pt-36 lg:pb-32">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white/90 px-4 py-2 rounded-full text-xs font-semibold mb-6 border border-white/10">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        Promosi Terkini 2026 — Tawaran Terhad!
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] mb-6">
+                        Penapis Air &<br>Udara <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-300 to-primary-500">#1 Malaysia</span>
+                    </h1>
+                    <p class="text-base lg:text-lg text-slate-300 mb-8 max-w-lg leading-relaxed">
+                        Nikmati air bersih & udara segar untuk keluarga anda. <strong class="text-white">Pemasangan PERCUMA</strong>,
+                        servis setiap 2 bulan & waranti sehingga <strong class="text-white">7 tahun</strong>. Bermula serendah <strong class="text-accent-400">RM54/bulan</strong>.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 mb-10">
+                        <a href="https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20nak%20tanya%20berkenaan%20Promosi%20Coway%202026.." target="_blank"
+                           class="bg-green-500 hover:bg-green-600 text-white px-7 py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-all hover:scale-105 shadow-xl shadow-green-500/25">
+                            <i class="fab fa-whatsapp text-lg"></i> Dapatkan Promosi Sekarang
+                        </a>
+                        <a href="#produk-air"
+                           class="bg-white/10 backdrop-blur hover:bg-white/20 text-white px-7 py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition-all border border-white/20">
+                            <i class="fas fa-water"></i> Lihat Produk
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                        <div class="bg-white/5 backdrop-blur rounded-2xl p-3 sm:p-4 text-center border border-white/10">
+                            <div class="text-xl sm:text-2xl font-extrabold text-white mb-1">30+</div>
+                            <div class="text-[10px] sm:text-[11px] text-slate-400">Tahun di Malaysia</div>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur rounded-2xl p-3 sm:p-4 text-center border border-white/10">
+                            <div class="text-xl sm:text-2xl font-extrabold text-white mb-1">5,000+</div>
+                            <div class="text-[10px] sm:text-[11px] text-slate-400">CODY Nationwide</div>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur rounded-2xl p-3 sm:p-4 text-center border border-white/10">
+                            <div class="text-xl sm:text-2xl font-extrabold text-white mb-1">550K</div>
+                            <div class="text-[10px] sm:text-[11px] text-slate-400">Servis / Bulan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 relative flex items-center justify-center">
+                    <div class="relative w-full max-w-md mx-auto">
+                        <div class="relative z-10 bg-white/10 backdrop-blur-md rounded-3xl p-6 border border-white/20 shadow-2xl">
+                            <img src="images/villaem-3.jpg" alt="Coway Villaem 3" class="w-full rounded-2xl">
+                            <div class="mt-4 text-center">
+                                <p class="text-white/60 text-xs font-semibold uppercase tracking-wider">Paling Popular</p>
+                                <p class="text-white font-extrabold text-lg">Coway Villaem 3</p>
+                                <p class="text-primary-300 font-bold">RM 74/bulan</p>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 bg-white rounded-2xl p-3 shadow-xl z-20 hidden sm:flex items-center gap-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-green-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-slate-400 font-medium">Waranti</p>
+                                <p class="text-sm font-extrabold text-navy-950">7 Tahun</p>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl p-3 shadow-xl z-20 hidden sm:flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-truck text-blue-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-slate-400 font-medium">Pasang</p>
+                                <p class="text-sm font-extrabold text-navy-950">PERCUMA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROMO TICKER ============ -->
+    <section id="promosi" class="relative bg-gradient-to-r from-accent-500 to-accent-600 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-white text-center lg:text-left">
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+                <span class="bg-white/20 px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider shrink-0">Promosi 2026</span>
+                <p class="font-bold text-xs sm:text-sm md:text-base">Jimat Sehingga 50% — Pemasangan PERCUMA — Stok Terhad!</p>
+            </div>
+            <a href="https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20berminat%20dengan%20Promosi%20Khas%20Coway%202026.." target="_blank"
+               class="bg-white text-accent-600 px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-accent-50 transition-all whitespace-nowrap shadow-lg hover:scale-105">
+                <i class="fab fa-whatsapp mr-1"></i> Tebus Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- ============ KENAPA COWAY ============ -->
+    <section id="kenapa-coway" class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-primary-600 font-bold text-sm uppercase tracking-wider mb-3">Kenapa Pilih Coway?</p>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-navy-950 mb-4">Sebab Jutaan Rakyat Malaysia Percaya Coway</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">Perkhidmatan menyeluruh dengan jaminan kualiti terbaik dari jenama #1 Malaysia.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl p-6 card-lift border border-slate-100">
+                    <div class="w-14 h-14 bg-primary-50 rounded-2xl flex items-center justify-center mb-4">
+                        <i class="fas fa-calendar-check text-xl text-primary-600"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-navy-950 mb-2">Servis Setiap 2 Bulan</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Penyedia servis paling kerap di pasaran — 550,000 servis setiap bulan seluruh negara.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 card-lift border border-slate-100">
+                    <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-xl text-green-600"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-navy-950 mb-2">Waranti 7 Tahun</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Jaminan penuh sehingga 7 tahun. Servis dan penggantian part termasuk.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 card-lift border border-slate-100">
+                    <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-navy-950 mb-2">5,000+ CODY</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Lebih 5,000 CODY seluruh Malaysia komited menjaga produk Coway anda.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 card-lift border border-slate-100">
+                    <div class="w-14 h-14 bg-accent-50 rounded-2xl flex items-center justify-center mb-4">
+                        <i class="fas fa-truck text-xl text-accent-600"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-navy-950 mb-2">Pemasangan PERCUMA</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Penghantaran dan pemasangan percuma ke rumah anda. Tiada kos tersembunyi.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 card-lift border border-slate-100">
+                    <div class="w-14 h-14 bg-rose-50 rounded-2xl flex items-center justify-center mb-4">
+                        <i class="fas fa-heart text-xl text-rose-500"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-navy-950 mb-2">Prihatin & Mesra</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Setiap pelanggan dianggap seperti keluarga. Perkhidmatan HEART terbaik.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 card-lift border border-slate-100">
+                    <div class="w-14 h-14 bg-cyan-50 rounded-2xl flex items-center justify-center mb-4">
+                        <i class="fas fa-tools text-xl text-cyan-600"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-navy-950 mb-2">Hi-Care 2.0</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Teknologi inovatif sanitasi menyeluruh memastikan kebersihan air minuman anda.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 card-lift border border-slate-100">
+                    <div class="w-14 h-14 bg-yellow-50 rounded-2xl flex items-center justify-center mb-4">
+                        <i class="fas fa-award text-xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-navy-950 mb-2">50 Latihan Profesional</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Standard HQ Korea — CODY menjalani latihan, peperiksaan & latihan susulan.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 card-lift border border-slate-100">
+                    <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-virus text-xl text-emerald-600"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-navy-950 mb-2">Hygiene Terjamin</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Teknologi elektrolisis air canggih — bebas bakteria & mikroorganisma sepenuhnya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PENAPIS AIR ============ -->
+    <section id="produk-air" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+                <div class="text-center md:text-left">
+                    <p class="text-primary-600 font-bold text-sm uppercase tracking-wider mb-3">Penapis Air</p>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-navy-950">Penapis Air Coway</h2>
+                    <p class="text-slate-500 mt-2 max-w-lg mx-auto md:mx-0">Sistem penapisan canggih untuk air paling bersih. Tersedia dalam pelbagai model untuk setiap keperluan anda.</p>
+                </div>
+                <div x-data="{ waterTab: 'tabletop' }" class="flex gap-2 flex-shrink-0 justify-center md:justify-end" id="water-tabs">
+                    <button @click="waterTab = 'tabletop'; $dispatch('water-tab', 'tabletop')"
+                            :class="waterTab === 'tabletop' ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/20' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+                            class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all">Table Top</button>
+                    <button @click="waterTab = 'floor'; $dispatch('water-tab', 'floor')"
+                            :class="waterTab === 'floor' ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/20' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+                            class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all">Floor Standing</button>
+                </div>
+            </div>
+
+            <div x-data="{ activeTab: 'tabletop' }" @water-tab.window="activeTab = $event.detail">
+                <!-- Table Top -->
+                <div x-show="activeTab === 'tabletop'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <template x-for="p in $store.products.waterTabletop" :key="p.name">
+                            <div class="card-lift bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                                <div class="relative bg-gradient-to-b from-slate-50 to-white p-6 flex items-center justify-center aspect-square">
+                                    <img :src="'images/' + p.img" :alt="p.name" class="max-h-full max-w-full object-contain drop-shadow-lg" loading="lazy">
+                                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold text-white"
+                                          :class="p.type==='PURE'?'bg-primary-600':p.type==='NATURAL'?'bg-emerald-500':'bg-purple-500'" x-text="p.type"></span>
+                                    <span x-show="p.promo < p.normal" class="badge-shimmer absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-bold text-white">JIMAT</span>
+                                </div>
+                                <div class="p-5 border-t border-slate-50">
+                                    <div class="flex items-start justify-between mb-1">
+                                        <h3 class="font-bold text-base text-navy-950" x-text="p.name"></h3>
+                                    </div>
+                                    <p class="text-slate-400 text-xs mb-3" x-text="p.model"></p>
+                                    <div class="flex items-baseline gap-1.5 mb-1">
+                                        <span class="text-2xl font-extrabold text-primary-600">RM<span x-text="p.promo"></span></span>
+                                        <span class="text-xs text-slate-400">/bulan</span>
+                                    </div>
+                                    <div x-show="p.promo < p.normal" class="flex items-center gap-2 mb-3">
+                                        <span class="text-xs text-slate-400 line-through">RM<span x-text="p.normal"></span>/bln</span>
+                                        <span class="bg-red-50 text-red-500 text-[10px] font-bold px-2 py-0.5 rounded-md" x-text="'Jimat RM' + (p.normal - p.promo)"></span>
+                                    </div>
+                                    <div x-show="p.promo >= p.normal" class="mb-3"></div>
+                                    <p class="text-xs text-slate-400 mb-4">Beli terus: <strong class="text-navy-950" x-text="'RM ' + p.outright.toLocaleString()"></strong></p>
+                                    <div class="flex items-center gap-3 text-[10px] text-slate-400 mb-4">
+                                        <span class="flex items-center gap-1"><i class="fas fa-shield-alt text-green-500"></i> Waranti 7 Thn</span>
+                                        <span class="flex items-center gap-1"><i class="fas fa-truck text-blue-500"></i> Pasang Percuma</span>
+                                    </div>
+                                    <a :href="'https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20berminat%20dengan%20' + encodeURIComponent(p.name) + '%20(' + encodeURIComponent(p.model) + ')%20pada%20harga%20promosi%20RM' + p.promo + '%2Fbulan.'" target="_blank"
+                                       class="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl text-xs font-bold transition-all hover:shadow-lg hover:shadow-green-500/20">
+                                        <i class="fab fa-whatsapp text-sm"></i> Hubungi Zaimi
+                                    </a>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                <!-- Floor Standing -->
+                <div x-show="activeTab === 'floor'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                    <div class="flex flex-wrap justify-center gap-6 max-w-3xl mx-auto">
+                        <template x-for="p in $store.products.waterFloor" :key="p.name">
+                            <div class="card-lift bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm w-full sm:w-[calc(50%-0.75rem)]">
+                                <div class="relative bg-gradient-to-b from-slate-50 to-white p-6 flex items-center justify-center aspect-square">
+                                    <img :src="'images/' + p.img" :alt="p.name" class="max-h-full max-w-full object-contain drop-shadow-lg" loading="lazy">
+                                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold text-white"
+                                          :class="p.type==='PURE'?'bg-primary-600':p.type==='NATURAL'?'bg-emerald-500':'bg-purple-500'" x-text="p.type"></span>
+                                    <span x-show="p.promo < p.normal" class="badge-shimmer absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-bold text-white">JIMAT</span>
+                                </div>
+                                <div class="p-5 border-t border-slate-50">
+                                    <h3 class="font-bold text-base text-navy-950 mb-1" x-text="p.name"></h3>
+                                    <p class="text-slate-400 text-xs mb-3" x-text="p.model"></p>
+                                    <div class="flex items-baseline gap-1.5 mb-1">
+                                        <span class="text-2xl font-extrabold text-primary-600">RM<span x-text="p.promo"></span></span>
+                                        <span class="text-xs text-slate-400">/bulan</span>
+                                    </div>
+                                    <div x-show="p.promo < p.normal" class="flex items-center gap-2 mb-3">
+                                        <span class="text-xs text-slate-400 line-through">RM<span x-text="p.normal"></span>/bln</span>
+                                        <span class="bg-red-50 text-red-500 text-[10px] font-bold px-2 py-0.5 rounded-md" x-text="'Jimat RM' + (p.normal - p.promo)"></span>
+                                    </div>
+                                    <div x-show="p.promo >= p.normal" class="mb-3"></div>
+                                    <p class="text-xs text-slate-400 mb-4">Beli terus: <strong class="text-navy-950" x-text="'RM ' + p.outright.toLocaleString()"></strong></p>
+                                    <div class="flex items-center gap-3 text-[10px] text-slate-400 mb-4">
+                                        <span class="flex items-center gap-1"><i class="fas fa-shield-alt text-green-500"></i> Waranti 7 Thn</span>
+                                        <span class="flex items-center gap-1"><i class="fas fa-truck text-blue-500"></i> Pasang Percuma</span>
+                                    </div>
+                                    <a :href="'https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20berminat%20dengan%20' + encodeURIComponent(p.name) + '%20(' + encodeURIComponent(p.model) + ')%20pada%20harga%20promosi%20RM' + p.promo + '%2Fbulan.'" target="_blank"
+                                       class="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl text-xs font-bold transition-all hover:shadow-lg hover:shadow-green-500/20">
+                                        <i class="fab fa-whatsapp text-sm"></i> Hubungi Zaimi
+                                    </a>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PENAPIS UDARA ============ -->
+    <section id="produk-udara" class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <p class="text-emerald-600 font-bold text-sm uppercase tracking-wider mb-3">Penapis Udara</p>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-navy-950">Penapis Udara Coway</h2>
+                <p class="text-slate-500 mt-2 max-w-lg mx-auto">Lindungi keluarga anda daripada bakteria, virus & jerebu dengan teknologi HEPA & penapis anti-virus.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6">
+                <template x-for="p in $store.products.airPurifiers" :key="p.name">
+                    <div class="card-lift bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]">
+                        <div class="relative bg-gradient-to-b from-emerald-50/50 to-white p-5 flex items-center justify-center aspect-square">
+                            <img :src="'images/' + p.img" :alt="p.name" class="max-h-full max-w-full object-contain drop-shadow-lg" loading="lazy">
+                            <span x-show="p.promo < p.normal" class="badge-shimmer absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-bold text-white">JIMAT</span>
+                        </div>
+                        <div class="p-5 border-t border-slate-50">
+                            <h3 class="font-bold text-base text-navy-950 mb-1" x-text="p.name"></h3>
+                            <p class="text-slate-400 text-xs mb-3" x-text="p.model"></p>
+                            <div class="flex items-baseline gap-1.5 mb-1">
+                                <span class="text-2xl font-extrabold text-emerald-600">RM<span x-text="p.promo"></span></span>
+                                <span class="text-xs text-slate-400">/bulan</span>
+                            </div>
+                            <div x-show="p.promo < p.normal" class="flex items-center gap-2 mb-3">
+                                <span class="text-xs text-slate-400 line-through">RM<span x-text="p.normal"></span>/bln</span>
+                                <span class="bg-red-50 text-red-500 text-[10px] font-bold px-2 py-0.5 rounded-md" x-text="'Jimat RM' + (p.normal - p.promo)"></span>
+                            </div>
+                            <div x-show="p.promo >= p.normal" class="mb-3"></div>
+                            <p class="text-xs text-slate-400 mb-4">Beli terus: <strong class="text-navy-950" x-text="'RM ' + p.outright.toLocaleString()"></strong></p>
+                            <a :href="'https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20berminat%20dengan%20Penapis%20Udara%20' + encodeURIComponent(p.name) + '%20(' + encodeURIComponent(p.model) + ')%20pada%20harga%20promosi%20RM' + p.promo + '%2Fbulan.'" target="_blank"
+                               class="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl text-xs font-bold transition-all hover:shadow-lg hover:shadow-green-500/20">
+                                <i class="fab fa-whatsapp text-sm"></i> Hubungi Zaimi
+                            </a>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PRODUK LAIN ============ -->
+    <section id="produk-lain" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <p class="text-purple-600 font-bold text-sm uppercase tracking-wider mb-3">Produk Lain</p>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-navy-950">Produk Homecare Coway</h2>
+                <p class="text-slate-500 mt-2 max-w-lg mx-auto">Lengkapkan rumah anda dengan rangkaian produk premium Coway.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6">
+                <template x-for="p in $store.products.otherProducts" :key="p.name">
+                    <div class="card-lift bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+                        <div class="relative bg-gradient-to-b from-purple-50/50 to-white p-4 flex items-center justify-center h-44">
+                            <img :src="'images/' + p.img" :alt="p.name" class="h-36 w-auto object-contain">
+                            <span class="badge-shimmer absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-bold text-white">PROMOSI</span>
+                        </div>
+                        <div class="p-5 border-t border-slate-50">
+                            <h3 class="font-bold text-base text-navy-950 mb-1" x-text="p.name"></h3>
+                            <p class="text-slate-400 text-xs mb-3" x-text="p.desc"></p>
+                            <div class="flex items-baseline gap-1.5 mb-1">
+                                <span class="text-2xl font-extrabold text-purple-600">RM<span x-text="p.promo"></span></span>
+                                <span class="text-xs text-slate-400">/bulan</span>
+                            </div>
+                            <div x-show="p.normal > p.promo" class="mb-3">
+                                <span class="text-xs text-slate-400 line-through">RM<span x-text="p.normal"></span>/bln</span>
+                            </div>
+                            <div x-show="p.normal <= p.promo" class="mb-3"></div>
+                            <a :href="'https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20berminat%20dengan%20' + encodeURIComponent(p.name) + '%20pada%20harga%20RM' + p.promo + '%2Fbulan.'" target="_blank"
+                               class="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl text-xs font-bold transition-all hover:shadow-lg hover:shadow-green-500/20">
+                                <i class="fab fa-whatsapp text-sm"></i> Hubungi Zaimi
+                            </a>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ COMBO PROMOSI ============ -->
+    <section class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-accent-600 font-bold text-sm uppercase tracking-wider mb-3">Promosi Combo</p>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-navy-950 mb-4">Promosi Mix & Match</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">Jimat lebih dengan pakej combo pilihan anda!</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card-lift bg-white rounded-2xl p-6 lg:p-8 border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 badge-shimmer text-white text-[10px] font-bold px-4 py-1.5 rounded-bl-xl">JIMAT 50%</div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex -space-x-3">
+                            <img src="images/neo-plus.jpg" alt="Neo Plus" class="w-14 h-14 rounded-xl border-2 border-white object-cover bg-slate-50">
+                            <img src="images/storm-2.jpg" alt="Storm 2" class="w-14 h-14 rounded-xl border-2 border-white object-cover bg-slate-50">
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-navy-950">Neo Plus + Storm 2</h3>
+                            <p class="text-slate-400 text-xs">Penapis Air + Penapis Udara</p>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <span class="text-3xl font-extrabold text-primary-600">RM107</span><span class="text-sm text-slate-400">/bulan</span>
+                        <span class="text-sm text-slate-400 line-through ml-2">RM214</span>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-500 mb-5">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Waranti sehingga 7 tahun</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Pemasangan & servis percuma</li>
+                    </ul>
+                    <a href="https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20berminat%20Combo%20Neo%20Plus%20%2B%20Storm%202%20RM107%2Fbulan." target="_blank"
+                       class="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl text-xs font-bold transition-all"><i class="fab fa-whatsapp"></i> Dapatkan Combo</a>
+                </div>
+                <div class="card-lift bg-white rounded-2xl p-6 lg:p-8 border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 badge-shimmer text-white text-[10px] font-bold px-4 py-1.5 rounded-bl-xl">JIMAT 48%</div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex -space-x-3">
+                            <img src="images/neon.jpg" alt="Neon" class="w-14 h-14 rounded-xl border-2 border-white object-cover bg-slate-50">
+                            <img src="images/lombok-3.jpg" alt="Lombok 3" class="w-14 h-14 rounded-xl border-2 border-white object-cover bg-slate-50">
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-navy-950">Neon + Lombok 3</h3>
+                            <p class="text-slate-400 text-xs">Penapis Air + Penapis Udara</p>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <span class="text-3xl font-extrabold text-primary-600">RM107</span><span class="text-sm text-slate-400">/bulan</span>
+                        <span class="text-sm text-slate-400 line-through ml-2">RM204</span>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-500 mb-5">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Waranti sehingga 7 tahun</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Pemasangan & servis percuma</li>
+                    </ul>
+                    <a href="https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20berminat%20Combo%20Neon%20%2B%20Lombok%203%20RM107%2Fbulan." target="_blank"
+                       class="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl text-xs font-bold transition-all"><i class="fab fa-whatsapp"></i> Dapatkan Combo</a>
+                </div>
+                <div class="card-lift bg-white rounded-2xl p-6 lg:p-8 border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 badge-shimmer text-white text-[10px] font-bold px-4 py-1.5 rounded-bl-xl">JIMAT 10%</div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex -space-x-3">
+                            <img src="images/aircond.jpg" alt="Aircond" class="w-14 h-14 rounded-xl border-2 border-white object-cover bg-slate-50">
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-navy-950">Aircond 1.0HP + 1.5HP</h3>
+                            <p class="text-slate-400 text-xs">Penghawa Dingin Coway</p>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <span class="text-3xl font-extrabold text-primary-600">RM189</span><span class="text-sm text-slate-400">/bulan</span>
+                        <span class="text-sm text-slate-400 line-through ml-2">RM210</span>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-500 mb-5">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Servis percuma 5 tahun</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Tukar filter setiap 6 bulan</li>
+                    </ul>
+                    <a href="https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20berminat%20Combo%20Aircond%201.0HP%20%2B%201.5HP%20RM189%2Fbulan." target="_blank"
+                       class="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl text-xs font-bold transition-all"><i class="fab fa-whatsapp"></i> Dapatkan Combo</a>
+                </div>
+                <div class="card-lift bg-white rounded-2xl p-6 lg:p-8 border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 badge-shimmer text-white text-[10px] font-bold px-4 py-1.5 rounded-bl-xl">JIMAT 17%</div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex -space-x-3">
+                            <img src="images/massage-chair.jpg" alt="Massage Chair" class="w-14 h-14 rounded-xl border-2 border-white object-cover bg-slate-50">
+                            <img src="images/washer-dryer.jpg" alt="Washer Dryer" class="w-14 h-14 rounded-xl border-2 border-white object-cover bg-slate-50">
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-navy-950">Massage Chair + Washer Dryer</h3>
+                            <p class="text-slate-400 text-xs">BEREX + Cucian</p>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <span class="text-3xl font-extrabold text-primary-600">RM219</span><span class="text-sm text-slate-400">/bulan</span>
+                        <span class="text-sm text-slate-400 line-through ml-2">RM264</span>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-500 mb-5">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Pakej lengkap keluarga</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Waranti & servis berkala</li>
+                    </ul>
+                    <a href="https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20berminat%20Combo%20Massage%20Chair%20%2B%20Washer%20Dryer%20RM219%2Fbulan." target="_blank"
+                       class="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl text-xs font-bold transition-all"><i class="fab fa-whatsapp"></i> Dapatkan Combo</a>
+                </div>
+            </div>
+
+            <!-- Trade-in -->
+            <div class="mt-12 bg-gradient-to-br from-navy-950 to-primary-900 rounded-3xl p-8 lg:p-12 text-white flex flex-col lg:flex-row items-center gap-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-80 h-80 bg-primary-600/20 rounded-full blur-[100px]"></div>
+                <div class="relative flex-1">
+                    <span class="inline-block bg-white/10 text-xs font-bold px-3 py-1.5 rounded-lg mb-4 border border-white/10">Trade-In</span>
+                    <h3 class="text-2xl lg:text-3xl font-extrabold mb-3">Promosi Jom Tukar</h3>
+                    <p class="text-slate-300 max-w-md">Tukar penapis air jenama lain kepada Coway! Bermula <strong class="text-white">RM1 sahaja</strong> pada bulan pertama. Jimat sehingga 3 bulan bayaran!</p>
+                </div>
+                <a href="https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20berminat%20Promosi%20Jom%20Tukar%20(Trade-In)%20Coway." target="_blank"
+                   class="bg-white text-navy-950 px-8 py-4 rounded-2xl font-bold text-sm hover:bg-slate-100 transition-all hover:scale-105 shadow-xl flex items-center gap-2 whitespace-nowrap">
+                    <i class="fab fa-whatsapp text-green-500 text-lg"></i> Tanya Tentang Trade-In
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ KALKULATOR COWAY ============ -->
+    <section id="kalkulator" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+                <div class="lg:sticky lg:top-28">
+                    <p class="text-primary-600 font-bold text-sm uppercase tracking-wider mb-3">Kalkulator</p>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-navy-950 mb-4">Kalkulator Coway</h2>
+                    <p class="text-slate-500 mb-8 leading-relaxed">Kira anggaran kos bulanan & bandingkan harga sewa dengan beli terus. Pilih produk, tempoh dan lihat penjimatan anda.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-primary-50 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fas fa-calculator text-primary-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-950 text-sm">Kira Dengan Mudah</h4>
+                                <p class="text-slate-400 text-xs">Pilih produk & tempoh, dapatkan jumlah tepat serta-merta.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fas fa-tags text-green-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-950 text-sm">Bandingkan Harga</h4>
+                                <p class="text-slate-400 text-xs">Lihat penjimatan antara harga promosi vs harga biasa.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-accent-50 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fas fa-handshake text-accent-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-950 text-sm">Harga Terbaik Dijamin</h4>
+                                <p class="text-slate-400 text-xs">Hubungi Zaimi untuk dapatkan harga paling kompetitif.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div x-data="cowayCalculator()" class="bg-white rounded-3xl p-6 lg:p-8 shadow-xl border border-slate-100">
+                    <div class="space-y-5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wider">Pilih Produk</label>
+                            <select x-model="selectedProduct" @change="updateCalc()"
+                                    class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none transition-all">
+                                <option value="">-- Sila Pilih Produk --</option>
+                                <optgroup label="Penapis Air">
+                                    <template x-for="p in allProducts.filter(x=>x.cat==='water')" :key="p.name">
+                                        <option :value="JSON.stringify(p)" x-text="p.name + ' (' + p.model + ') — RM' + p.promo + '/bln'"></option>
+                                    </template>
+                                </optgroup>
+                                <optgroup label="Penapis Udara">
+                                    <template x-for="p in allProducts.filter(x=>x.cat==='air')" :key="p.name">
+                                        <option :value="JSON.stringify(p)" x-text="p.name + ' (' + p.model + ') — RM' + p.promo + '/bln'"></option>
+                                    </template>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wider">Mod Pembelian</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button @click="mode='rental';updateCalc()"
+                                        :class="mode==='rental'?'bg-primary-600 text-white shadow-lg shadow-primary-600/20 ring-2 ring-primary-600':'bg-slate-50 text-slate-600 border-2 border-slate-200'"
+                                        class="py-3 rounded-xl text-xs font-bold transition-all"><i class="fas fa-calendar-alt mr-1.5"></i>Sewa Bulanan</button>
+                                <button @click="mode='outright';updateCalc()"
+                                        :class="mode==='outright'?'bg-primary-600 text-white shadow-lg shadow-primary-600/20 ring-2 ring-primary-600':'bg-slate-50 text-slate-600 border-2 border-slate-200'"
+                                        class="py-3 rounded-xl text-xs font-bold transition-all"><i class="fas fa-shopping-cart mr-1.5"></i>Beli Terus</button>
+                            </div>
+                        </div>
+                        <div x-show="mode==='rental'">
+                            <label class="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wider">
+                                Tempoh: <span class="text-primary-600 normal-case" x-text="duration + ' bulan (' + Math.floor(duration/12) + ' tahun)'"></span>
+                            </label>
+                            <input type="range" x-model="duration" @input="updateCalc()" min="12" max="84" step="12"
+                                   class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary-600">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>1 Thn</span><span>3 Thn</span><span>5 Thn</span><span>7 Thn</span></div>
+                        </div>
+                        <div x-show="product" class="mt-4 bg-slate-50 rounded-2xl p-5 space-y-3">
+                            <template x-if="mode === 'rental' && product">
+                                <div class="space-y-3">
+                                    <div class="flex justify-between text-sm"><span class="text-slate-500">Produk</span><span class="font-bold text-navy-950" x-text="product.name"></span></div>
+                                    <div class="flex justify-between text-sm"><span class="text-slate-500">Harga Biasa</span><span class="line-through text-slate-400" x-text="'RM'+product.normal+'/bln'"></span></div>
+                                    <div class="flex justify-between text-sm"><span class="text-slate-500">Harga Promosi</span><span class="font-bold text-green-600" x-text="'RM'+product.promo+'/bln'"></span></div>
+                                    <div class="flex justify-between text-sm"><span class="text-slate-500">Tempoh</span><span class="font-bold" x-text="duration+' bulan'"></span></div>
+                                    <hr class="border-slate-200">
+                                    <div class="flex justify-between items-center bg-primary-50 rounded-xl p-4">
+                                        <span class="font-bold text-primary-800 text-sm">Jumlah</span>
+                                        <span class="text-xl font-extrabold text-primary-600" x-text="'RM '+totalCost.toLocaleString()"></span>
+                                    </div>
+                                    <div x-show="savings > 0" class="flex justify-between items-center bg-green-50 rounded-xl p-4">
+                                        <span class="font-bold text-green-700 text-sm">Penjimatan</span>
+                                        <span class="text-lg font-extrabold text-green-600" x-text="'RM '+savings.toLocaleString()"></span>
+                                    </div>
+                                </div>
+                            </template>
+                            <template x-if="mode === 'outright' && product">
+                                <div class="space-y-3">
+                                    <div class="flex justify-between text-sm"><span class="text-slate-500">Produk</span><span class="font-bold" x-text="product.name"></span></div>
+                                    <div class="flex justify-between items-center bg-primary-50 rounded-xl p-4">
+                                        <span class="font-bold text-primary-800 text-sm">Harga Beli Terus</span>
+                                        <span class="text-xl font-extrabold text-primary-600" x-text="'RM '+product.outright.toLocaleString()"></span>
+                                    </div>
+                                    <p class="bg-blue-50 rounded-xl p-3 text-xs text-blue-700"><i class="fas fa-info-circle mr-1"></i> Termasuk waranti 1 tahun. Pilih sewa untuk waranti 7 tahun.</p>
+                                </div>
+                            </template>
+                        </div>
+                        <div x-show="!product" class="text-center py-6 text-slate-300">
+                            <i class="fas fa-calculator text-3xl mb-2"></i>
+                            <p class="text-xs">Pilih produk untuk mula mengira</p>
+                        </div>
+                        <a x-show="product"
+                           :href="'https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20berminat%20' + encodeURIComponent(product?product.name:'') + '.%20Boleh%20tahu%20harga%20terbaik%3F'" target="_blank"
+                           class="flex items-center justify-center gap-2 w-full bg-green-500 hover:bg-green-600 text-white py-4 rounded-2xl text-sm font-bold transition-all hover:shadow-lg">
+                            <i class="fab fa-whatsapp text-lg"></i> Hubungi Zaimi Untuk Harga Terbaik
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONI ============ -->
+    <section class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-yellow-600 font-bold text-sm uppercase tracking-wider mb-3">Testimoni</p>
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-navy-950 mb-4">Apa Kata Pelanggan Kami</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">Ribuan keluarga di Malaysia sudah menikmati air bersih & udara segar Coway.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <template x-for="(t, i) in [
+                    { name:'Puan Siti Aminah', loc:'Kuala Lumpur', text:'Sangat berpuas hati dengan servis Coway! CODY datang tepat waktu setiap 2 bulan. Air pun terasa sangat bersih dan sedap. Anak-anak suka minum air Coway!', product:'Villaem 3' },
+                    { name:'Encik Ahmad Razif', loc:'Johor Bahru', text:'Dah 3 tahun guna Coway Neo Plus. Memang berbaloi. Harga bulanan sangat berpatutan dan servis memang tip-top. Recommend kepada semua!', product:'Neo Plus' },
+                    { name:'Puan Nurul Huda', loc:'Pulau Pinang', text:'Mula-mula ragu nak ambil penapis udara, tapi lepas guna Storm 2 memang nampak perbezaan. Anak ada asma pun dah kurang simptom. Terbaik!', product:'Storm 2' },
+                    { name:'Encik Faizal', loc:'Shah Alam', text:'Ambil combo penapis air + udara. Jimat setiap bulan. Zaimi sangat helpful, explain semua dengan detail. Recommended!', product:'Combo' }
+                ]" :key="i">
+                    <div class="bg-white rounded-2xl p-6 lg:p-8 border border-slate-100 shadow-sm">
+                        <div class="flex items-center gap-1 mb-4">
+                            <i class="fas fa-star text-yellow-400 text-sm"></i>
+                            <i class="fas fa-star text-yellow-400 text-sm"></i>
+                            <i class="fas fa-star text-yellow-400 text-sm"></i>
+                            <i class="fas fa-star text-yellow-400 text-sm"></i>
+                            <i class="fas fa-star text-yellow-400 text-sm"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 italic" x-text="'&ldquo;' + t.text + '&rdquo;'"></p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+                                    <span class="font-bold text-primary-700 text-sm" x-text="t.name.charAt(0)"></span>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-navy-950 text-sm" x-text="t.name"></p>
+                                    <p class="text-slate-400 text-xs" x-text="t.loc"></p>
+                                </div>
+                            </div>
+                            <span class="bg-primary-50 text-primary-700 text-[10px] font-bold px-2.5 py-1 rounded-lg" x-text="t.product"></span>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ HUBUNGI / AGENT ============ -->
+    <section id="hubungi" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div>
+                    <p class="text-primary-600 font-bold text-sm uppercase tracking-wider mb-3">Agen Sah Coway</p>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-navy-950 mb-4">Zaimi Roslan</h2>
+                    <p class="text-slate-500 mb-8 leading-relaxed">Agen Sah Coway yang bersedia membantu anda memiliki penapis air & udara pada harga terbaik. Servis tip-top, mesra pelanggan.</p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center"><i class="fab fa-whatsapp text-green-600 text-lg"></i></div>
+                            <div><p class="text-xs text-slate-400 font-medium">WhatsApp</p><p class="font-bold text-navy-950">+60 13-599 0998</p></div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center"><i class="fas fa-phone text-blue-600 text-lg"></i></div>
+                            <div><p class="text-xs text-slate-400 font-medium">Telefon</p><p class="font-bold text-navy-950">+60 13-599 0998</p></div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-purple-50 rounded-2xl flex items-center justify-center"><i class="fas fa-certificate text-purple-600 text-lg"></i></div>
+                            <div><p class="text-xs text-slate-400 font-medium">Status</p><p class="font-bold text-navy-950">Authorized Health Planner</p></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20nak%20tanya%20berkenaan%20Coway.." target="_blank"
+                           class="bg-green-500 hover:bg-green-600 text-white px-7 py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all hover:scale-105 shadow-xl shadow-green-500/25">
+                            <i class="fab fa-whatsapp text-lg"></i> WhatsApp Zaimi
+                        </a>
+                        <a href="tel:+60135990998"
+                           class="bg-primary-600 hover:bg-primary-700 text-white px-7 py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all hover:scale-105">
+                            <i class="fas fa-phone"></i> Hubungi Sekarang
+                        </a>
+                    </div>
+                </div>
+
+                <div x-data="contactForm()" class="bg-slate-50 rounded-3xl p-6 lg:p-8 border border-slate-100">
+                    <h3 class="font-bold text-lg text-navy-950 mb-6">Borang Pertanyaan</h3>
+                    <form @submit.prevent="submitForm()" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Nama Penuh</label>
+                            <input type="text" x-model="form.name" required placeholder="Masukkan nama anda"
+                                   class="w-full bg-white border-2 border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">No. Telefon</label>
+                            <input type="tel" x-model="form.phone" required placeholder="cth: 0131234567"
+                                   class="w-full bg-white border-2 border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Produk Diminati</label>
+                            <select x-model="form.product" class="w-full bg-white border-2 border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none transition-all">
+                                <option value="">-- Pilih Produk --</option>
+                                <option>Penapis Air</option><option>Penapis Udara</option><option>Penghawa Dingin</option>
+                                <option>Tilam Coway</option><option>Massage Chair / BEREX</option><option>Washer Dryer</option>
+                                <option>Combo / Pakej</option><option>Lain-lain</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Mesej (Pilihan)</label>
+                            <textarea x-model="form.message" rows="3" placeholder="Sebarang pertanyaan..."
+                                      class="w-full bg-white border-2 border-slate-200 rounded-xl px-4 py-3 text-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white py-4 rounded-xl font-bold text-sm transition-all hover:shadow-lg flex items-center justify-center gap-2">
+                            <i class="fab fa-whatsapp text-lg"></i> Hantar Melalui WhatsApp
+                        </button>
+                    </form>
+                    <p class="text-[10px] text-slate-400 mt-3 text-center">Borang ini akan membuka WhatsApp dengan maklumat anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-navy-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center font-extrabold text-white text-lg">C</div>
+                        <span class="font-extrabold text-lg">COWAY</span>
+                    </div>
+                    <p class="text-slate-400 mb-6 max-w-sm text-sm leading-relaxed">Coway — jenama penapis air & udara #1 di Malaysia. Produk berkualiti untuk keluarga Malaysia sejak lebih 30 tahun.</p>
+                    <div class="flex gap-2">
+                        <a href="https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20nak%20tanya%20berkenaan%20Coway.." target="_blank"
+                           class="w-10 h-10 bg-white/10 hover:bg-green-500 rounded-xl flex items-center justify-center text-slate-400 hover:text-white transition-all"><i class="fab fa-whatsapp"></i></a>
+                        <a href="tel:+60135990998"
+                           class="w-10 h-10 bg-white/10 hover:bg-primary-500 rounded-xl flex items-center justify-center text-slate-400 hover:text-white transition-all"><i class="fas fa-phone text-sm"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-slate-300">Pautan</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#hero" class="text-slate-400 hover:text-primary-400 transition-colors">Utama</a></li>
+                        <li><a href="#produk-air" class="text-slate-400 hover:text-primary-400 transition-colors">Penapis Air</a></li>
+                        <li><a href="#produk-udara" class="text-slate-400 hover:text-primary-400 transition-colors">Penapis Udara</a></li>
+                        <li><a href="#produk-lain" class="text-slate-400 hover:text-primary-400 transition-colors">Produk Lain</a></li>
+                        <li><a href="#kalkulator" class="text-slate-400 hover:text-primary-400 transition-colors">Kalkulator</a></li>
+                        <li><a href="#hubungi" class="text-slate-400 hover:text-primary-400 transition-colors">Hubungi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider mb-4 text-slate-300">Hubungi</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center gap-2 text-slate-400"><i class="fas fa-user text-primary-400 w-4 text-center"></i> Zaimi Roslan</li>
+                        <li class="flex items-center gap-2 text-slate-400"><i class="fab fa-whatsapp text-green-400 w-4 text-center"></i> +60 13-599 0998</li>
+                        <li class="flex items-center gap-2 text-slate-400"><i class="fas fa-phone text-blue-400 w-4 text-center"></i> +60 13-599 0998</li>
+                        <li class="flex items-center gap-2 text-slate-400"><i class="fas fa-certificate text-yellow-400 w-4 text-center"></i> Agen Sah Coway</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-3">
+                <p class="text-[11px] text-slate-500 leading-relaxed">Ini bukan laman web rasmi Coway. Laman web ini dimiliki oleh Coway Authorized Health Planner; Zaimi Roslan. Semua maklumat dihasilkan dari laman web rasmi Coway Malaysia <a href="https://www.coway.com.my" target="_blank" class="text-primary-400 hover:underline">www.coway.com.my</a> dan maklumat berbeza dari laman web rasmi tidak akan disabitkan ke atas Coway (M) Sdn. Bhd.</p>
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                    <p>&copy; 2026 Coway — Zaimi Roslan. Hak Cipta Terpelihara.</p>
+                    <a href="privacy-policy.html" class="text-primary-400 hover:underline">Dasar Privasi</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://api.whatsapp.com/send?phone=60135990998&text=Hi%20Zaimi%2C%20saya%20nak%20tanya%20berkenaan%20Coway.." target="_blank"
+       class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-2xl flex items-center justify-center text-white text-2xl shadow-xl wa-pulse transition-all hover:scale-110" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- BACK TO TOP -->
+    <button x-show="scrolled" @click="window.scrollTo({top:0,behavior:'smooth'})"
+            x-transition class="fixed bottom-6 left-6 z-50 w-11 h-11 bg-navy-950 hover:bg-primary-600 rounded-2xl flex items-center justify-center text-white shadow-lg transition-all hover:scale-110">
+        <i class="fas fa-chevron-up text-sm"></i>
+    </button>
+
+    <!-- ============ ALPINE DATA ============ -->
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.store('products', {
+                waterTabletop: [
+                    { name:'Neo Plus', model:'CHP-264L', type:'PURE', normal:109, promo:59, outright:3640, img:'neo-plus.jpg' },
+                    { name:'Neon', model:'CHP-6210N', type:'NATURAL', normal:95, promo:59, outright:3600, img:'neon.jpg' },
+                    { name:'Villaem 3', model:'CHP-7320L', type:'PURE', normal:125, promo:74, outright:4800, img:'villaem-3.jpg' },
+                    { name:'Glaze', model:'CHP-6310L', type:'PURE', normal:119, promo:75, outright:3900, img:'glaze.jpg' },
+                    { name:'Dazzie', model:'CHP-1201N', type:'NATURAL', normal:120, promo:79, outright:4590, img:'dazzie.jpg' },
+                    { name:'Ombak', model:'CHP-7310R', type:'PURE', normal:140, promo:90, outright:4300, img:'ombak.jpg' },
+                    { name:'Ais', model:'CHPI-7520L', type:'PURE', normal:145, promo:120, outright:7500, img:'ais.jpg' },
+                    { name:'Cinnamon', model:'P-6320R', type:'PURE', normal:69, promo:69, outright:2490, img:'cinnamon.jpg' },
+                    { name:'Inception', model:'CHPE-250NF', type:'ALKALINE', normal:184, promo:184, outright:7070, img:'inception.jpg' },
+                ],
+                waterFloor: [
+                    { name:'Core Slim', model:'CHP-5731N', type:'NATURAL', normal:129, promo:89, outright:5000, img:'core-slim.jpg' },
+                    { name:'Core Plus', model:'CHP-5721L', type:'PURE', normal:139, promo:93, outright:6500, img:'core-plus.jpg' },
+                    { name:'Harry', model:'CHP-590N', type:'NATURAL', normal:123, promo:83, outright:3960, img:'harry.png' },
+                    { name:'Lucy Plus', model:'CHPI-620L', type:'PURE', normal:190, promo:150, outright:8000, img:'lucy-plus.jpg' },
+                ],
+                airPurifiers: [
+                    { name:'Studio', model:'AP-1924A', normal:94, promo:54, outright:2400, img:'studio.jpg' },
+                    { name:'Storm 2', model:'AP-1523D', normal:105, promo:60, outright:2890, img:'storm-2.jpg' },
+                    { name:'Lombok III', model:'AP-1520C', normal:109, promo:60, outright:3190, img:'lombok-3.jpg' },
+                    { name:'Suite', model:'AP-2524B', normal:105, promo:65, outright:3200, img:'suite.jpg' },
+                    { name:'Atrium', model:'AP-3525I', normal:139, promo:89, outright:4600, img:'atrium.jpg' },
+                    { name:'Noble', model:'AP-2023K', normal:135, promo:95, outright:4600, img:'noble.jpg' },
+                    { name:'Tuba', model:'AP-3008FH', normal:145, promo:95, outright:4040, img:'tuba.jpg' },
+                ],
+                otherProducts: [
+                    { name:'Penghawa Dingin Coway', desc:'Aircond + servis 5 tahun percuma', img:'aircond.jpg', normal:100, promo:100 },
+                    { name:'Tilam Prime Lite', desc:'Tilam kesihatan premium Coway', img:'prime-lite.jpg', normal:109, promo:79 },
+                    { name:'Tilam Prime 2', desc:'Tilam premium dengan rangka katil', img:'prime-2.jpg', normal:139, promo:109 },
+                    { name:'BEREX Massage Chair', desc:'Kerusi urut premium BEREX', img:'massage-chair.jpg', normal:145, promo:109 },
+                    { name:'BEREX Mine', desc:'Kerusi urut kompak BEREX', img:'berex-mine.jpg', normal:120, promo:109 },
+                    { name:'Washer Dryer', desc:'Mesin basuh & pengering Coway', img:'washer-dryer.jpg', normal:119, promo:79 },
+                    { name:'Outdoor Filter', desc:'Penapis air luar rumah', img:'outdoor-filter.jpg', normal:100, promo:60 },
+                    { name:'BEREX Massage Bed', desc:'Katil urut premium BEREX', img:'massage-bed.jpg', normal:290, promo:109 },
+                    { name:'BEREX Pebble', desc:'Kerusi urut BEREX Pebble', img:'berex-pebble.jpg', normal:145, promo:109 },
+                ],
+            });
+        });
+
+        function cowayApp() {
+            return {
+                scrolled: false,
+                mobileMenu: false,
+                navItems: [
+                    { label:'Utama', href:'#hero' },
+                    { label:'Kenapa Coway', href:'#kenapa-coway' },
+                    { label:'Penapis Air', href:'#produk-air' },
+                    { label:'Penapis Udara', href:'#produk-udara' },
+                    { label:'Produk Lain', href:'#produk-lain' },
+                    { label:'Kalkulator', href:'#kalkulator' },
+                    { label:'Hubungi', href:'#hubungi' },
+                ],
+            }
+        }
+
+        function cowayCalculator() {
+            return {
+                selectedProduct:'', mode:'rental', duration:84, product:null, totalCost:0, savings:0,
+                allProducts: [
+                    { name:'Neo Plus', model:'CHP-264L', normal:109, promo:59, outright:3640, cat:'water' },
+                    { name:'Neon', model:'CHP-6210N', normal:95, promo:59, outright:3600, cat:'water' },
+                    { name:'Villaem 3', model:'CHP-7320L', normal:125, promo:74, outright:4800, cat:'water' },
+                    { name:'Glaze', model:'CHP-6310L', normal:119, promo:75, outright:3900, cat:'water' },
+                    { name:'Dazzie', model:'CHP-1201N', normal:120, promo:79, outright:4590, cat:'water' },
+                    { name:'Ombak', model:'CHP-7310R', normal:140, promo:90, outright:4300, cat:'water' },
+                    { name:'Ais', model:'CHPI-7520L', normal:145, promo:120, outright:7500, cat:'water' },
+                    { name:'Cinnamon', model:'P-6320R', normal:69, promo:69, outright:2490, cat:'water' },
+                    { name:'Inception', model:'CHPE-250NF', normal:184, promo:184, outright:7070, cat:'water' },
+                    { name:'Core Slim', model:'CHP-5731N', normal:129, promo:89, outright:5000, cat:'water' },
+                    { name:'Core Plus', model:'CHP-5721L', normal:139, promo:93, outright:6500, cat:'water' },
+                    { name:'Harry', model:'CHP-590N', normal:123, promo:83, outright:3960, cat:'water' },
+                    { name:'Lucy Plus', model:'CHPI-620L', normal:190, promo:150, outright:8000, cat:'water' },
+                    { name:'Studio', model:'AP-1924A', normal:94, promo:54, outright:2400, cat:'air' },
+                    { name:'Storm 2', model:'AP-1523D', normal:105, promo:60, outright:2890, cat:'air' },
+                    { name:'Lombok III', model:'AP-1520C', normal:109, promo:60, outright:3190, cat:'air' },
+                    { name:'Suite', model:'AP-2524B', normal:105, promo:65, outright:3200, cat:'air' },
+                    { name:'Atrium', model:'AP-3525I', normal:139, promo:89, outright:4600, cat:'air' },
+                    { name:'Noble', model:'AP-2023K', normal:135, promo:95, outright:4600, cat:'air' },
+                    { name:'Tuba', model:'AP-3008FH', normal:145, promo:95, outright:4040, cat:'air' },
+                ],
+                updateCalc() {
+                    if (!this.selectedProduct) { this.product = null; return; }
+                    this.product = JSON.parse(this.selectedProduct);
+                    if (this.mode === 'rental') {
+                        this.totalCost = this.product.promo * this.duration;
+                        this.savings = (this.product.normal - this.product.promo) * this.duration;
+                    } else {
+                        this.totalCost = this.product.outright;
+                        this.savings = 0;
+                    }
+                }
+            }
+        }
+
+        function contactForm() {
+            return {
+                form: { name:'', phone:'', product:'', message:'' },
+                submitForm() {
+                    let t = `Hi Zaimi, saya ${this.form.name}.%0ANo. Tel: ${this.form.phone}`;
+                    if (this.form.product) t += `%0AProduk: ${this.form.product}`;
+                    if (this.form.message) t += `%0AMesej: ${this.form.message}`;
+                    t += `%0A%0ASila hubungi saya. Terima kasih!`;
+                    window.open(`https://api.whatsapp.com/send?phone=60135990998&text=${t}`, '_blank');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
